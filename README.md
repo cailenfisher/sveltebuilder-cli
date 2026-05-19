@@ -1,6 +1,6 @@
 # @cailenfisher/sveltebuilder-cli
 
-CLI orchestrator for the [SvelteBuilder](https://github.com/cailenfisher) module ecosystem.
+CLI orchestrator for the [SvelteBuilder](https://github.com/cailenfisher/SvelteBuilder) module ecosystem.
 
 Each SvelteBuilder module (e.g. `@cailenfisher/sveltebuilder-locale`) copies SQL files into your project and writes a small JSON manifest describing its schemas and dependencies. This CLI reads those manifests, topologically sorts them, and rewrites `schema_paths` in your `supabase/config.toml` so Supabase migrations always run in the correct order.
 
@@ -55,11 +55,11 @@ Each SvelteBuilder module writes a manifest to `supabase/schemas/_registry/<pack
 }
 ```
 
-| Field | Type | Description |
-|---|---|---|
-| `package` | `string` | The npm package name of the module |
+| Field     | Type       | Description                                                             |
+| --------- | ---------- | ----------------------------------------------------------------------- |
+| `package` | `string`   | The npm package name of the module                                      |
 | `schemas` | `string[]` | Relative paths to SQL schema files, in the order they should be applied |
-| `after` | `string[]` | Other SvelteBuilder packages that must be loaded before this one |
+| `after`   | `string[]` | Other SvelteBuilder packages that must be loaded before this one        |
 
 ## Requirements
 
